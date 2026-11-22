@@ -5,8 +5,6 @@
     unstable.chromium
     unstable.waypaper
     unstable.foliate
-    unstable.blanket
-    unstable.thunar
     unstable.motrix
 
     stable.super-productivity
