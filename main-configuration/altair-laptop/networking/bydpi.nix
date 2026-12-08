@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   # Создаем автоматическую фоновую службу ByeDPI
   systemd.services.byedpi = {
+    enable = false;
     description = "ByeDPI - DPI bypass service";
     after = [ "network.target" ];
     wantedBy = [ "multi-user.target" ];

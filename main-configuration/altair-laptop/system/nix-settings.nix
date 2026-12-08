@@ -1,6 +1,8 @@
 { ... }: {
   nixpkgs.config.allowUnfree = true;
 
+  programs.nix-ld.enable = true;
+
   nix = {
     gc = {
       automatic = true;
