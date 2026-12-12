@@ -17,7 +17,7 @@ in
       settings = {
         # 1. Автодополнение всех пакетов из inputs.nixpkgs вашего флейка (with pkgs; [ ... ])
         nixpkgs = {
-          expr = "import ${flake}.inputs.nixpkgs { }";
+          expr = "import ${flake}.inputs.stable { }";
         };
 
         # 2. Автодополнение и документация по всем декларативным опциям
@@ -31,22 +31,11 @@ in
           home-manager = {
             expr = "${flake}.nixosConfigurations.${hostname}.options.home-manager.users.type.getSubOptions [ ]";
           };
-
-          # Если Home Manager у вас стоит отдельно (standalone), закомментируйте строку выше
-          # и раскомментируйте эту:
-          # home-manager = {
-          #   expr = ''${flake}.homeConfigurations."soundwave@${hostname}".options'';
-          # };
-
-          # Опции NixVim (programs.nixvim.plugins.* — удобно при редактировании конфига редактора)
-          nixvim = {
-            expr = "${flake}.nixosConfigurations.${hostname}.options.home-manager.users.type.getSubOptions [ ].programs.nixvim";
-          };
         };
 
         # 3. Встроенное форматирование через стандартный официальный форматтер (RFC 166)
         formatting = {
-          command = [ "${pkgs.nixfmt-rfc-style}/bin/nixfmt" ];
+          command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
         };
       };
     };
