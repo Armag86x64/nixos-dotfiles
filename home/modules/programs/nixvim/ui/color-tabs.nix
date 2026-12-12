@@ -43,6 +43,11 @@
             };
           };
         };
+        exclude = {
+          filetypes = [
+            "dashboard"
+          ];
+        };
       };
     };
 
