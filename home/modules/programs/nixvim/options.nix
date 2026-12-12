@@ -58,10 +58,7 @@
       inccommand    = "split";  # Предпросмотр замены через split
 
       # --- Файлы и буферы ---
-      clipboard     = {
-        register = "unnamedplus"; # Системный буфер
-        providers.wl-copy.enable = true;
-      };
+      clipboard     = "unnamedplus"; # Системный буфер
       # Бекапы, файлы подкачки, undo- и shada-файлы хранятся в ~/.local/state/nvim
       # Отключаем создание бекапов и файлов подкачки
       swapfile      = false;

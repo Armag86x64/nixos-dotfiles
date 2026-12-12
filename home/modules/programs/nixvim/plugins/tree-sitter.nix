@@ -11,8 +11,11 @@
     opts = {
       foldmethod     = "expr";
       foldexpr       = "v:lua.vim.treesitter.foldexpr()";
-      foldlevelstart = 99; # Запоминаем свёртыне блоки из прошлой сессии
+      foldlevel      = 99;
+      foldlevelstart = 99; # Запоминаем свёрнутые блоки из прошлой сессии
+      foldenable     = true;
       foldtext       = "";
+      foldclose = "";
 
       # Выделяем 1 символ ширины слева для индикаторов сворачивания
       foldcolumn = "1";
@@ -34,6 +37,8 @@
       { event = "BufWinLeave"; pattern = "?*"; command = "silent! mkview"; }
       { event = "BufWinEnter"; pattern = "?*"; command = "silent! loadview"; }
     ];
+
+
   };
 
   programs.nixvim.plugins = {
@@ -50,21 +55,7 @@
       nixvimInjections = true;
 
       # Языковые парсеры
-      grammarPackages = with unstable.vimPlugins.nvim-treesitter.builtGrammars; [
-        rust
-        nix
-        bash
-        lua
-        python
-        toml
-        yaml
-        json
-        markdown
-        markdown_inline # Для подсветки кода внутри doc-комментариев
-        vimdoc          # Для справки Neovim (:help)
-        regex           # Для подсветки регулярных выражений внутри строк
-        comment         # Для подсветки TODO, FIXME, NOTE в комментариях
-      ];
+      grammarPackages = unstable.vimPlugins.nvim-treesitter.allGrammars;
     };
   };
 }
