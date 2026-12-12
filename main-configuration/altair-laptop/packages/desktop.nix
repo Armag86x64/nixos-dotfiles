@@ -9,6 +9,9 @@
 
     stable.super-productivity
     stable.freecad
+    stable.gmsh
+    stable.calculix-ccx
     stable.krita
+    stable.netgen
   ];
 }
