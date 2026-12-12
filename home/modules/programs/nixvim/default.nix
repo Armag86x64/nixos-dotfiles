@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
     ./ui
+    ./lsp
     ./utils
     ./plugins
     ./keymaps.nix

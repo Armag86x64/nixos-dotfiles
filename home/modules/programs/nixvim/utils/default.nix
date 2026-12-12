@@ -1,6 +1,7 @@
 { ... }: {
   imports = [
-    ./plugins.nix
+    ./autopairs.nix
     ./code-blocks.nix
+    ./auto-complete.nix
   ];
 }
