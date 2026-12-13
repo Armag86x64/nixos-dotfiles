@@ -14,6 +14,20 @@
     ];
 
     colorscheme = "lackluster"; 
+
+    extraConfigLua = ''
+      -- Оператор = и bool-значения
+      vim.api.nvim_set_hl(0, "@operator", { fg = "#1bfd9c" })
+      vim.api.nvim_set_hl(0, "Operator",  { fg = "#1bfd9c" })
+      vim.api.nvim_set_hl(0, "@boolean",  { fg = "#1bfd9c" })
+      vim.api.nvim_set_hl(0, "Boolean",   { fg = "#1bfd9c" })
+
+      -- Перекрашиваем измененные git-папки и файлы в neo-tree
+      vim.api.nvim_set_hl(0, 'NeoTreeGitModified',     { fg = '#1bfd9c' })
+      vim.api.nvim_set_hl(0, 'NeoTreeGitUntracked',    { fg = '#1bfd9c' })
+      vim.api.nvim_set_hl(0, 'NeoTreeGitAdded',        { fg = '#1bfd9c' })
+      vim.api.nvim_set_hl(0, 'GitSignsChange',         { fg = '#1bfd9c' })
+    '';
   };
 }
 
