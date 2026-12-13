@@ -6,6 +6,7 @@
     ./obsidian
     ./browsers
     ./swayimg
+    ./vesktop
     ./nixvim
     ./kitty
     ./shell
