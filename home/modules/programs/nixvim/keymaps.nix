@@ -1,5 +1,6 @@
 { ... }: {
-  programs.nixvim = { 
+  programs.nixvim = {
+    globals.mapleader = " ";
     keymaps = [
       # --- Подсказки по использованию ---
       { key = "<Left>";   action = "<cmd>echoerr \"Use h!\"<CR>";   options.desc = "Use h!";  }
@@ -10,7 +11,14 @@
 
       # --- Полезное для insert и normal-мода   ---
       { mode = "i";             key = "jj"; action = "<Esc>"; options.desc = "Switch to Normal-mode"; }
+      { mode = "i";             key = "kk"; action = "<Esc>"; options.desc = "Switch to Normal-mode"; }
+      { mode = "i";             key = "hh"; action = "<Esc>"; options.desc = "Switch to Normal-mode"; }
+      { mode = "i";             key = "ll"; action = "<Esc>"; options.desc = "Switch to Normal-mode"; }
       { mode = ["i" "n" "v"];   key = ";;"; action = "<CR>";  options = { desc = "Enter alt"; remap = true; }; }
+
+      
+      # --- Вставка в insert-моде ---
+      { mode = "i"; key = "pp";    action = "<C-r>+";  options.desc = "Paste in insert-mode"; }
 
       
       # --- Перемещение в начало строки ---
@@ -51,8 +59,13 @@
       { mode = "n"; key = "<M-9>"; action = "<cmd>9tabnext<CR>"; options.silent = true; }
 
 
+      # --- Telescope ---
+      { mode = "n"; key = "<leader>f"; action = "<cmd>Telescope current_buffer_fuzzy_find<CR>"; options.silent = true; }
+      # { mode = "n"; key = "<M-9>"; action = "live_grep";                 options.silent = true; }
+      # { mode = "n"; key = "<M-9>"; action = "find_files";                options.silent = true; }
+
       # --- Nerd Tree ---
-      # Alt + w: открыть или закрыть проводник
+      # Alt + w: переключиться с файла на проводник
       {
         mode = "n";
         key = "<M-w>";
@@ -80,8 +93,6 @@
           desc = "Открыть/закрыть проводник";
         };
       }
-
     ];
-
   };
 }

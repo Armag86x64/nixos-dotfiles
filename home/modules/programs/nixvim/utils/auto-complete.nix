@@ -12,10 +12,10 @@
             "<CR>" = [ "accept" "fallback" ];
 
             # Навигация по меню (Ctrl+j / Ctrl+k — безопасно для режима вставки)
-            "<C-j>" = [ "select_next" "fallback" ];
-            "<C-k>" = [ "select_prev" "fallback" ];
+            "<M-j>" = [ "select_next" "fallback" ];
+            "<M-k>" = [ "select_prev" "fallback" ];
             # Закрытие меню
-            "<C-e>" = [ "hide" "fallback" ];
+            "<M-e>" = [ "hide" "fallback" ];
           };
 
           appearance = {
